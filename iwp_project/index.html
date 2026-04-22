@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduReg – Smart Course Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --card: #1a2236;
+      --accent: #4f8ef7;
+      --accent2: #38e0c9;
+      --text: #f0f4ff;
+      --muted: #8896b3;
+      --border: rgba(79,142,247,0.15);
+      --danger: #f87171;
+      --success: #34d399;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* animated bg */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .bg-glow {
+      position: fixed; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+      top: -200px; left: -200px; z-index: 0;
+      animation: driftA 14s ease-in-out infinite alternate;
+    }
+    .bg-glow2 {
+      position: fixed; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(56,224,201,0.09) 0%, transparent 70%);
+      bottom: -100px; right: -100px; z-index: 0;
+      animation: driftB 18s ease-in-out infinite alternate;
+    }
+    @keyframes driftA { to { transform: translate(120px,80px); } }
+    @keyframes driftB { to { transform: translate(-80px,-60px); } }
+
+    /* NAV */
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 60px;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-btns { display: flex; gap: 12px; }
+    .btn-outline {
+      padding: 9px 22px; border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text); background: transparent;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+      display: inline-flex; align-items: center;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      padding: 9px 22px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #3b72e0);
+      border: none; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+      display: inline-flex; align-items: center;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(79,142,247,0.4); }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 5;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 110px 40px 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 20px;
+      border: 1px solid rgba(56,224,201,0.3);
+      background: rgba(56,224,201,0.06);
+      color: var(--accent2); font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 32px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 6px var(--accent2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted); font-size: 1.1rem; max-width: 560px;
+      line-height: 1.7; margin-bottom: 48px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-lg {
+      padding: 14px 36px; font-size: 1rem; font-weight: 500;
+      border-radius: 10px;
+    }
+
+    /* ROLE CARDS */
+    .roles {
+      position: relative; z-index: 5;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 24px; max-width: 900px; margin: 0 auto 100px;
+      padding: 0 40px;
+    }
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      text-decoration: none; color: inherit;
+      transition: all .3s;
+      position: relative; overflow: hidden;
+    }
+    .role-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(79,142,247,0.07), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .role-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .role-card:hover::before { opacity: 1; }
+    .role-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 20px;
+    }
+    .icon-student { background: rgba(79,142,247,0.15); }
+    .icon-admin { background: rgba(56,224,201,0.15); }
+    .role-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .role-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 24px; }
+    .role-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: 0.88rem; font-weight: 500;
+    }
+
+    /* FEATURES */
+    .features {
+      position: relative; z-index: 5;
+      max-width: 1100px; margin: 0 auto 100px;
+      padding: 0 40px;
+    }
+    .section-label {
+      text-align: center;
+      font-family: 'Syne', sans-serif; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 3px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 60px;
+    }
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px;
+    }
+    .feat-card .icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .feat-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .feat-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 5;
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow2"></div>
+
+  <nav>
+    <div class="logo">EduReg</div>
+    <div class="nav-links">
+      <a href="#">Features</a>
+      <a href="courses.html">Courses</a>
+      <a href="#">About</a>
+    </div>
+    <div class="nav-btns">
+      <a href="student-login.html" class="btn-outline">Student Login</a>
+      <a href="admin-login.html" class="btn-primary">Admin Portal</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> Smart Registration System v2.0</div>
+    <h1>Register Smarter.<br/><span>Learn Better.</span></h1>
+    <p>A modern course registration portal with real-time clash detection, seat availability tracking, and instant conflict resolution.</p>
+    <div class="hero-cta">
+      <a href="student-login.html" class="btn-primary btn-lg">Get Started →</a>
+      <a href="courses.html" class="btn-outline btn-lg">Browse Courses</a>
+    </div>
+  </section>
+
+  <div class="roles">
+    <a href="student-login.html" class="role-card">
+      <div class="role-icon icon-student">🎓</div>
+      <h3>Student Portal</h3>
+      <p>Register for courses, view your schedule, detect time clashes, and manage your semester in one place.</p>
+      <span class="role-link">Enter as Student →</span>
+    </a>
+    <a href="admin-login.html" class="role-card">
+      <div class="role-icon icon-admin">⚙️</div>
+      <h3>Admin Dashboard</h3>
+      <p>Manage courses, control seat capacity, monitor enrollments, and handle registration conflicts.</p>
+      <span class="role-link">Enter as Admin →</span>
+    </a>
+  </div>
+
+  <section class="features">
+    <div class="section-label">Why EduReg</div>
+    <div class="section-title">Built for seamless<br/>academic registration</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="icon">⚡</div>
+        <h4>Clash Detection</h4>
+        <p>Automatically detect and alert time overlaps between selected courses before confirming registration.</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">🪑</div>
+        <h4>Live Seat Tracking</h4>
+        <p>Real-time seat availability with color indicators — green, yellow, and red for instant status visibility.</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">📅</div>
+        <h4>Visual Schedule</h4>
+        <p>See your weekly timetable populate as you register. Conflicts are highlighted immediately.</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">🔐</div>
+        <h4>Secure Auth</h4>
+        <p>Separate portals for students and admins with role-based access and session management.</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">🗄️</div>
+        <h4>MySQL Backend</h4>
+        <p>All data persisted in a relational MySQL database — students, courses, enrollments, and seats.</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">📊</div>
+        <h4>Admin Analytics</h4>
+        <p>Monitor enrollment rates, course popularity, and generate reports from the admin dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 EduReg — Smart Course Registration Portal. Built with HTML, CSS, JS &amp; MySQL.</footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login – EduReg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#07080f; --surface:#0d1117; --card:#161c28;
+      --accent:#38e0c9; --accent2:#a78bfa;
+      --text:#f0f4ff; --muted:#8896b3; --border:rgba(56,224,201,0.15);
+      --danger:#f87171; --success:#34d399;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      background:var(--bg); color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      min-height:100vh; display:flex; overflow:hidden;
+    }
+    .bg-grid{
+      position:fixed;inset:0;z-index:0;
+      background-image:linear-gradient(rgba(56,224,201,0.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(56,224,201,0.04) 1px,transparent 1px);
+      background-size:48px 48px;
+    }
+    .bg-glow{
+      position:fixed;width:600px;height:600px;
+      background:radial-gradient(circle,rgba(167,139,250,0.1) 0%,transparent 70%);
+      bottom:-200px;right:-200px;z-index:0;
+    }
+
+    .left-panel{
+      width:480px; position:relative; z-index:5;
+      display:flex; flex-direction:column;
+      justify-content:center; padding:64px 56px;
+      background:var(--surface); border-right:1px solid var(--border);
+    }
+    .right-panel{
+      flex:1; position:relative; z-index:5;
+      display:flex; flex-direction:column;
+      justify-content:center; padding:80px;
+      background:linear-gradient(135deg,rgba(56,224,201,0.04),rgba(167,139,250,0.03));
+    }
+    .logo{
+      font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:36px; display:inline-block;
+    }
+    label{
+      display:block; font-size:0.8rem; font-weight:500;
+      color:var(--muted); margin-bottom:7px; letter-spacing:0.3px;
+    }
+    input{
+      width:100%; padding:13px 16px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:10px; color:var(--text);
+      font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      outline:none; transition:border-color .2s, box-shadow .2s;
+      margin-bottom:18px;
+    }
+    input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(56,224,201,0.1); }
+    input::placeholder{ color:rgba(136,150,179,0.5); }
+
+    .form-header{ margin-bottom:32px; }
+    .form-header .back{
+      display:inline-flex; align-items:center; gap:6px;
+      color:var(--muted); font-size:0.83rem; text-decoration:none;
+      margin-bottom:28px; transition:color .2s;
+    }
+    .form-header .back:hover{ color:var(--text); }
+    .form-header h2{
+      font-family:'Syne',sans-serif; font-size:1.8rem;
+      font-weight:800; letter-spacing:-0.5px; margin-bottom:6px;
+    }
+    .form-header p{ color:var(--muted); font-size:0.88rem; }
+    .role-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:20px;
+      border:1px solid rgba(56,224,201,0.3);
+      background:rgba(56,224,201,0.08);
+      color:var(--accent); font-size:0.78rem; font-weight:600;
+      margin-bottom:28px; letter-spacing:0.5px;
+    }
+    .form-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    .remember{ display:flex; align-items:center; gap:8px; cursor:pointer; }
+    .remember input[type=checkbox]{ width:auto; margin:0; }
+    .remember span{ color:var(--muted); font-size:0.82rem; }
+    .forgot{ color:var(--accent); font-size:0.82rem; text-decoration:none; }
+    .btn-submit{
+      width:100%; padding:14px; border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#1bc9b4);
+      border:none; color:#0a0e1a; font-family:'DM Sans',sans-serif;
+      font-size:0.95rem; font-weight:600; cursor:pointer;
+      transition:all .25s; margin-bottom:20px;
+    }
+    .btn-submit:hover{ transform:translateY(-2px); box-shadow:0 6px 24px rgba(56,224,201,0.35); }
+    .btn-submit:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
+    .student-link{ text-align:center; font-size:0.85rem; color:var(--muted); }
+    .student-link a{ color:var(--accent); text-decoration:none; font-weight:500; }
+    .alert{
+      padding:12px 16px; border-radius:8px; font-size:0.85rem;
+      margin-bottom:16px; display:none;
+    }
+    .alert-error{ background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:var(--danger); }
+    .alert-success{ background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); color:var(--success); }
+    .show{ display:block!important; }
+
+    /* RIGHT INFO */
+    .panel-heading{
+      font-family:'Syne',sans-serif;
+      font-size:2.4rem; font-weight:800; letter-spacing:-1.5px;
+      line-height:1.1; margin-bottom:20px;
+    }
+    .panel-heading span{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .panel-sub{ color:var(--muted); font-size:0.95rem; line-height:1.7; max-width:420px; margin-bottom:52px; }
+    .admin-stats{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .stat-card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:12px; padding:20px;
+    }
+    .stat-card .num{
+      font-family:'Syne',sans-serif; font-size:2rem; font-weight:800;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .stat-card .label{ color:var(--muted); font-size:0.8rem; margin-top:4px; }
+
+    @media(max-width:900px){
+      .right-panel{ display:none; }
+      .left-panel{ width:100%; padding:40px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="left-panel">
+    <a href="index.html" class="logo">EduReg</a>
+    <div class="form-header">
+      <a href="index.html" class="back">← Back to home</a>
+      <div class="role-badge">⚙️ ADMIN PORTAL</div>
+      <h2>Admin Sign In</h2>
+      <p>Access the administration dashboard to manage courses, seats, and registrations.</p>
+    </div>
+
+    <div class="alert alert-error" id="errorMsg">Invalid admin credentials. Access denied.</div>
+    <div class="alert alert-success" id="successMsg">Access granted. Loading dashboard...</div>
+
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <label>Admin Username</label>
+      <input type="text" id="username" placeholder="e.g. admin or registrar@college.edu" required/>
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Admin password" required/>
+
+      <label>Access Code (2FA)</label>
+      <input type="text" id="otp" placeholder="6-digit access code (use: 123456)" maxlength="6"/>
+
+      <div class="form-row">
+        <label class="remember">
+          <input type="checkbox"/>
+          <span>Keep me signed in</span>
+        </label>
+        <a href="#" class="forgot">Reset access</a>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Access Admin Dashboard</button>
+    </form>
+
+    <div class="student-link">Student? <a href="student-login.html">Go to Student Portal →</a></div>
+  </div>
+
+  <div class="right-panel">
+    <div class="panel-heading">Complete control<br/>over your<br/><span>institution.</span></div>
+    <p class="panel-sub">Manage course catalogs, set seat limits, monitor enrollments, and resolve conflicts from one powerful dashboard.</p>
+    <div class="admin-stats">
+      <div class="stat-card"><div class="num">48</div><div class="label">Active Courses</div></div>
+      <div class="stat-card"><div class="num">1,240</div><div class="label">Registered Students</div></div>
+      <div class="stat-card"><div class="num">12</div><div class="label">Pending Conflicts</div></div>
+      <div class="stat-card"><div class="num">94%</div><div class="label">Seat Fill Rate</div></div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost/iwp_project/backend/api.php';
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const btn  = document.getElementById('submitBtn');
+      const err  = document.getElementById('errorMsg');
+      const succ = document.getElementById('successMsg');
+
+      err.classList.remove('show'); succ.classList.remove('show');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+
+      try {
+        const res  = await fetch(API + '?action=admin_login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          sessionStorage.setItem('adminUser', JSON.stringify(data.admin));
+          succ.classList.add('show');
+          setTimeout(() => { window.location.href = 'admin-dashboard.html'; }, 800);
+        } else {
+          err.textContent = data.error || 'Invalid credentials. Access denied.';
+          err.classList.add('show');
+          btn.disabled = false; btn.textContent = 'Access Admin Dashboard';
+        }
+      } catch (ex) {
+        err.textContent = 'Cannot reach server. Make sure XAMPP Apache is running.';
+        err.classList.add('show');
+        btn.disabled = false; btn.textContent = 'Access Admin Dashboard';
+      }
+    }
+  </script>
+</body>
+</html>

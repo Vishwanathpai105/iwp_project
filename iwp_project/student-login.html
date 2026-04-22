@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login – EduReg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#0a0e1a; --surface:#111827; --card:#1a2236;
+      --accent:#4f8ef7; --accent2:#38e0c9;
+      --text:#f0f4ff; --muted:#8896b3; --border:rgba(79,142,247,0.15);
+      --danger:#f87171; --success:#34d399;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      background:var(--bg); color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      min-height:100vh; display:flex; overflow:hidden;
+    }
+    .bg-grid{
+      position:fixed;inset:0;z-index:0;
+      background-image:linear-gradient(rgba(79,142,247,0.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(79,142,247,0.04) 1px,transparent 1px);
+      background-size:48px 48px;
+    }
+    .bg-glow{
+      position:fixed;width:500px;height:500px;
+      background:radial-gradient(circle,rgba(79,142,247,0.13) 0%,transparent 70%);
+      top:-150px;left:-150px;z-index:0;
+    }
+
+    /* SPLIT LAYOUT */
+    .left-panel{
+      flex:1; position:relative; z-index:5;
+      display:flex; flex-direction:column;
+      justify-content:center; padding:80px;
+      background:linear-gradient(135deg, rgba(79,142,247,0.05), rgba(56,224,201,0.03));
+      border-right:1px solid var(--border);
+    }
+    .right-panel{
+      width:480px; position:relative; z-index:5;
+      display:flex; flex-direction:column;
+      justify-content:center; padding:64px 56px;
+      background:var(--surface);
+    }
+    .logo{
+      font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:60px; display:inline-block;
+    }
+    .panel-heading{
+      font-family:'Syne',sans-serif;
+      font-size:2.6rem; font-weight:800; letter-spacing:-1.5px;
+      line-height:1.1; margin-bottom:20px;
+    }
+    .panel-heading span{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .panel-sub{ color:var(--muted); font-size:1rem; line-height:1.7; max-width:400px; }
+
+    /* FEATURES LIST */
+    .features-list{ margin-top:52px; display:flex; flex-direction:column; gap:20px; }
+    .feat-item{ display:flex; align-items:center; gap:16px; }
+    .feat-icon{
+      width:42px; height:42px; border-radius:10px;
+      background:rgba(79,142,247,0.12); border:1px solid rgba(79,142,247,0.2);
+      display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+      flex-shrink:0;
+    }
+    .feat-text strong{ display:block; font-size:0.9rem; font-weight:500; margin-bottom:2px; }
+    .feat-text span{ color:var(--muted); font-size:0.8rem; }
+
+    /* FORM */
+    .form-header{ margin-bottom:36px; }
+    .form-header .back{
+      display:inline-flex; align-items:center; gap:6px;
+      color:var(--muted); font-size:0.83rem; text-decoration:none;
+      margin-bottom:28px; transition:color .2s;
+    }
+    .form-header .back:hover{ color:var(--text); }
+    .form-header h2{
+      font-family:'Syne',sans-serif; font-size:1.8rem;
+      font-weight:800; letter-spacing:-0.5px; margin-bottom:6px;
+    }
+    .form-header p{ color:var(--muted); font-size:0.88rem; }
+
+    .role-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:20px;
+      border:1px solid rgba(79,142,247,0.3);
+      background:rgba(79,142,247,0.08);
+      color:var(--accent); font-size:0.78rem; font-weight:600;
+      margin-bottom:28px; letter-spacing:0.5px;
+    }
+
+    label{
+      display:block; font-size:0.8rem; font-weight:500;
+      color:var(--muted); margin-bottom:7px; letter-spacing:0.3px;
+    }
+    input{
+      width:100%; padding:13px 16px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:10px; color:var(--text);
+      font-family:'DM Sans',sans-serif; font-size:0.9rem;
+      outline:none; transition:border-color .2s, box-shadow .2s;
+      margin-bottom:18px;
+    }
+    input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(79,142,247,0.12); }
+    input::placeholder{ color:rgba(136,150,179,0.5); }
+
+    .form-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    .remember{ display:flex; align-items:center; gap:8px; cursor:pointer; }
+    .remember input[type=checkbox]{ width:auto; margin:0; }
+    .remember span{ color:var(--muted); font-size:0.82rem; }
+    .forgot{ color:var(--accent); font-size:0.82rem; text-decoration:none; }
+    .forgot:hover{ text-decoration:underline; }
+
+    .btn-submit{
+      width:100%; padding:14px; border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#3b72e0);
+      border:none; color:#fff; font-family:'DM Sans',sans-serif;
+      font-size:0.95rem; font-weight:500; cursor:pointer;
+      transition:all .25s; margin-bottom:24px;
+    }
+    .btn-submit:hover{ transform:translateY(-2px); box-shadow:0 6px 24px rgba(79,142,247,0.4); }
+    .btn-submit:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
+
+    .divider{ display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+    .divider hr{ flex:1; border:none; border-top:1px solid var(--border); }
+    .divider span{ color:var(--muted); font-size:0.78rem; }
+
+    .register-link{ text-align:center; font-size:0.85rem; color:var(--muted); }
+    .register-link a{ color:var(--accent); text-decoration:none; font-weight:500; }
+    .register-link a:hover{ text-decoration:underline; }
+
+    .alert{
+      padding:12px 16px; border-radius:8px; font-size:0.85rem;
+      margin-bottom:16px; display:none;
+    }
+    .alert-error{ background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:var(--danger); }
+    .alert-success{ background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); color:var(--success); }
+    .show{ display:block!important; }
+
+    @media(max-width:900px){
+      .left-panel{ display:none; }
+      .right-panel{ width:100%; padding:40px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="left-panel">
+    <a href="index.html" class="logo">EduReg</a>
+    <div class="panel-heading">Your academic<br/>journey starts<br/><span>here.</span></div>
+    <p class="panel-sub">Sign in to browse available courses, register for your semester, and manage your schedule with intelligent clash detection.</p>
+    <div class="features-list">
+      <div class="feat-item">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-text">
+          <strong>Instant Clash Detection</strong>
+          <span>Get alerted before any time conflicts occur</span>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🪑</div>
+        <div class="feat-text">
+          <strong>Live Seat Availability</strong>
+          <span>See how many seats remain in real time</span>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">📅</div>
+        <div class="feat-text">
+          <strong>Visual Timetable</strong>
+          <span>Your schedule updates as you register</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="form-header">
+      <a href="index.html" class="back">← Back to home</a>
+      <div class="role-badge">🎓 STUDENT PORTAL</div>
+      <h2>Welcome back</h2>
+      <p>Sign in to your student account to continue</p>
+    </div>
+
+    <div class="alert alert-error" id="errorMsg">Invalid credentials. Please try again.</div>
+    <div class="alert alert-success" id="successMsg">Login successful! Redirecting...</div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label>Student ID / Email</label>
+      <input type="text" id="studentId" placeholder="e.g. STU2024001 or john@college.edu" required/>
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required/>
+
+      <div class="form-row">
+        <label class="remember">
+          <input type="checkbox" id="remember"/>
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Sign In to EduReg</button>
+    </form>
+
+    <div class="divider"><hr/><span>New student?</span><hr/></div>
+    <div class="register-link">Don't have an account? <a href="register.html">Create one →</a></div>
+    <div class="register-link" style="margin-top:12px">Admin? <a href="admin-login.html">Go to Admin Portal →</a></div>
+  </div>
+
+  <script>
+    const API = 'http://localhost/iwp_project/backend/api.php';
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const idInput = document.getElementById('studentId').value.trim();
+      const pass    = document.getElementById('password').value;
+      const btn     = document.getElementById('submitBtn');
+      const err     = document.getElementById('errorMsg');
+      const succ    = document.getElementById('successMsg');
+
+      err.classList.remove('show');
+      succ.classList.remove('show');
+      btn.disabled    = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const res  = await fetch(API + '?action=student_login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ identifier: idInput, password: pass })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          sessionStorage.setItem('studentUser', JSON.stringify(data.student));
+          succ.classList.add('show');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+        } else {
+          err.textContent = data.error || 'Invalid credentials. Please try again.';
+          err.classList.add('show');
+          btn.disabled    = false;
+          btn.textContent = 'Sign In to EduReg';
+        }
+      } catch (ex) {
+        err.textContent = 'Cannot reach server. Make sure XAMPP Apache is running.';
+        err.classList.add('show');
+        btn.disabled    = false;
+        btn.textContent = 'Sign In to EduReg';
+      }
+    }
+  </script>
+</body>
+</html>

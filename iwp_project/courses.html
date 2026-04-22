@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses – EduReg</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --card: #1a2236;
+      --accent: #4f8ef7;
+      --accent2: #38e0c9;
+      --text: #f0f4ff;
+      --muted: #8896b3;
+      --border: rgba(79, 142, 247, 0.15);
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --success: #34d399;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: linear-gradient(rgba(79, 142, 247, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 142, 247, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10, 14, 26, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-search {
+      flex: 1;
+      max-width: 400px;
+      margin: 0 40px;
+      position: relative;
+    }
+
+    .nav-search input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .nav-search input:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-search::before {
+      content: '🔍';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-sm {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #3b72e0);
+      border: none;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .cart-btn {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-banner {
+      position: relative;
+      z-index: 5;
+      background: linear-gradient(135deg, rgba(79, 142, 247, 0.12), rgba(56, 224, 201, 0.06));
+      border-bottom: 1px solid var(--border);
+      padding: 60px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-shrink: 0;
+    }
+
+    .hstat .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .hstat .lbl {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .layout {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      gap: 0;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      min-height: calc(100vh - 200px);
+    }
+
+    .sidebar h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      margin-top: 24px;
+    }
+
+    .sidebar h3:first-child {
+      margin-top: 0;
+    }
+
+    .filter-tag {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      margin-bottom: 4px;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .filter-tag:hover {
+      background: rgba(79, 142, 247, 0.08);
+      color: var(--text);
+    }
+
+    .filter-tag.active {
+      background: rgba(79, 142, 247, 0.15);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .filter-tag .count {
+      float: right;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .courses-area {
+      flex: 1;
+      padding: 32px 36px;
+    }
+
+    .area-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .area-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .area-header span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .sort-select {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all .25s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 142, 247, 0.4);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .course-banner {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(10, 14, 26, 0.8);
+      backdrop-filter: blur(8px);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .course-body {
+      padding: 20px;
+    }
+
+    .course-dept {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .course-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .course-instructor {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .meta-tag {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      background: rgba(79, 142, 247, 0.08);
+      border: 1px solid rgba(79, 142, 247, 0.15);
+      color: var(--accent);
+    }
+
+    .meta-tag.time {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.2);
+      color: var(--warn);
+    }
+
+    .meta-tag.credits {
+      background: rgba(56, 224, 201, 0.08);
+      border-color: rgba(56, 224, 201, 0.2);
+      color: var(--accent2);
+    }
+
+    .meta-tag.price {
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.2);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .course-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .seat-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .seat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-green {
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
+    }
+
+    .dot-yellow {
+      background: var(--warn);
+      box-shadow: 0 0 6px var(--warn);
+    }
+
+    .dot-red {
+      background: var(--danger);
+      box-shadow: 0 0 6px var(--danger);
+    }
+
+    .seat-bar {
+      width: 70px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .seat-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width .3s;
+    }
+
+    .fill-green {
+      background: var(--success);
+    }
+
+    .fill-yellow {
+      background: var(--warn);
+    }
+
+    .fill-red {
+      background: var(--danger);
+    }
+
+    .enroll-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #3b72e0);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .enroll-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .enroll-btn.enrolled {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--success);
+      cursor: pointer;
+    }
+
+    .enroll-btn.full {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--danger);
+      cursor: not-allowed;
+    }
+
+    /* ── MODALS ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      animation: mIn .28s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @keyframes mIn {
+      from {
+        transform: scale(0.9) translateY(20px);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1
+      }
+    }
+
+    /* clash */
+    .clash-inner {
+      padding: 36px;
+    }
+
+    .modal-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .modal h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .clash-details {
+      background: var(--bg);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 0.83rem;
+    }
+
+    .clash-details strong {
+      color: var(--danger);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      background: var(--danger);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    /* payment */
+    .pay-header {
+      padding: 26px 26px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .pay-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .pay-header p {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .close-x:hover {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .pay-summary {
+      margin: 18px 26px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pay-emoji {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .pay-info .t {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
+    .pay-info .s {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .pay-amt {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pay-amt .big {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .pay-amt .sm {
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .pay-body {
+      padding: 0 26px 26px;
+    }
+
+    .plabel {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      margin-top: 18px;
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .ptab {
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .ptab .pi {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .ptab .pl {
+      font-size: 0.68rem;
+    }
+
+    .ptab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .ptab.active {
+      border-color: var(--accent);
+      background: rgba(79, 142, 247, 0.12);
+      color: var(--accent);
+    }
+
+    .ppanel {
+      display: none;
+    }
+
+    .ppanel.on {
+      display: block;
+    }
+
+    .pgroup {
+      margin-bottom: 12px;
+    }
+
+    .pgroup label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .pgroup input,
+    .pgroup select {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .pgroup input:focus,
+    .pgroup select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1);
+    }
+
+    .pgroup input::placeholder {
+      color: rgba(136, 150, 179, 0.4);
+    }
+
+    .prow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-brands {
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .cb {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .upi-apps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .uapp {
+      padding: 10px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .uapp .ui {
+      font-size: 1.3rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .uapp .un {
+      font-size: 0.67rem;
+      color: var(--muted);
+    }
+
+    .uapp:hover,
+    .uapp.sel {
+      border-color: var(--accent2);
+      background: rgba(56, 224, 201, 0.07);
+    }
+
+    .wallets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .wopt {
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+      text-align: left;
+    }
+
+    .wopt .wi {
+      font-size: 1.2rem;
+    }
+
+    .wopt .wn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .wopt .wb {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .wopt:hover,
+    .wopt.sel {
+      border-color: var(--accent2);
+      background: rgba(56, 224, 201, 0.07);
+    }
+
+    .breakdown {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      margin: 14px 0;
+    }
+
+    .brow {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 3px 0;
+    }
+
+    .brow .bl {
+      color: var(--muted);
+    }
+
+    .brow.tot {
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding-top: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .brow.tot .bv {
+      color: var(--accent2);
+      font-family: 'Syne', sans-serif;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #3b72e0);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+      margin-top: 4px;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(79, 142, 247, 0.4);
+    }
+
+    .pay-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .secure {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.73rem;
+      margin-top: 8px;
+    }
+
+    /* receipt */
+    .receipt-inner {
+      padding: 34px;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.12);
+      border: 2px solid var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin: 0 auto 18px;
+      animation: pop .4s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    .receipt-inner h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .receipt-inner .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+    }
+
+    .rcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .rrow {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .rrow:last-child {
+      border-bottom: none;
+    }
+
+    .rrow .rl {
+      color: var(--muted);
+    }
+
+    .rrow .rv {
+      font-weight: 500;
+    }
+
+    .rrow.hi .rv {
+      color: var(--accent2);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .rbtns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-dl {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-done {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #3b72e0);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media(max-width:900px) {
+      .sidebar {
+        display: none;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      .courses-area {
+        padding: 16px;
+      }
+
+      .pay-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <a href="index.html" class="logo">EduReg</a>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search courses, instructors…" oninput="renderCourses()" />
+    </div>
+    <div class="nav-right">
+      <a href="dashboard.html" class="btn-sm btn-outline cart-btn">
+        🗓 My Schedule <span class="cart-count" id="enrollCount">0</span>
+      </a>
+      <a href="student-login.html" class="btn-sm btn-primary">Sign out</a>
+    </div>
+  </nav>
+
+  <div class="hero-banner">
+    <div>
+      <h1>Discover &amp; Register<br />for <span>Courses</span></h1>
+      <p>Browse the full catalog, check seat availability, and pay securely to complete your registration.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="num">12</div>
+        <div class="lbl">Total Courses</div>
+      </div>
+      <div class="hstat">
+        <div class="num">6</div>
+        <div class="lbl">Departments</div>
+      </div>
+      <div class="hstat">
+        <div class="num">94%</div>
+        <div class="lbl">Seat Fill Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <h3>Department</h3>
+      <button class="filter-tag active" onclick="setFilter('dept','All')">All Departments <span
+          class="count">12</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Computer Science')">Computer Science <span
+          class="count">4</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Information Technology')">Information Technology <span
+          class="count">2</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Electronics')">Electronics <span
+          class="count">2</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Mathematics')">Mathematics <span
+          class="count">2</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Physics')">Physics <span class="count">1</span></button>
+      <button class="filter-tag" onclick="setFilter('dept','Business')">Business <span class="count">1</span></button>
+      <h3>Availability</h3>
+      <button class="filter-tag active" onclick="setFilter('avail','all')">All</button>
+      <button class="filter-tag" onclick="setFilter('avail','available')">✅ Seats Available</button>
+      <button class="filter-tag" onclick="setFilter('avail','limited')">⚠️ Limited Seats</button>
+      <button class="filter-tag" onclick="setFilter('avail','full')">🔴 Full</button>
+      <h3>Price Range</h3>
+      <button class="filter-tag active" onclick="setFilter('price','all')">Any Price</button>
+      <button class="filter-tag" onclick="setFilter('price','under5k')">Under ₹5,000</button>
+      <button class="filter-tag" onclick="setFilter('price','5kto10k')">₹5,000 – ₹10,000</button>
+      <button class="filter-tag" onclick="setFilter('price','above10k')">Above ₹10,000</button>
+      <h3>Credits</h3>
+      <button class="filter-tag active" onclick="setFilter('credits','All')">Any</button>
+      <button class="filter-tag" onclick="setFilter('credits','2')">2 Credits</button>
+      <button class="filter-tag" onclick="setFilter('credits','3')">3 Credits</button>
+      <button class="filter-tag" onclick="setFilter('credits','4')">4 Credits</button>
+    </div>
+
+    <div class="courses-area">
+      <div class="area-header">
+        <div>
+          <h2>All Courses</h2><span id="courseCount">Showing 0 courses</span>
+        </div>
+        <select class="sort-select" onchange="sortCourses(this.value)">
+          <option value="name">Sort: Name A–Z</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="seats">Most Seats</option>
+          <option value="credits">Credits</option>
+        </select>
+      </div>
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ CLASH MODAL ══════════════════ -->
+  <div class="modal-overlay" id="clashModal">
+    <div class="modal">
+      <div class="clash-inner">
+        <div class="modal-icon">⚠️</div>
+        <h3>Schedule Clash Detected!</h3>
+        <p>This course overlaps with an existing course in your schedule.</p>
+        <div class="clash-details" id="clashDetails"></div>
+        <div class="modal-btns">
+          <button class="btn-cancel" onclick="closeClash()">Keep Current</button>
+          <button class="btn-danger" onclick="afterClash()">Register Anyway →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ PAYMENT MODAL ══════════════════ -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="pay-header">
+        <div>
+          <h3>Complete Registration</h3>
+          <p>Secure payment · Instant enrollment</p>
+        </div>
+        <div class="close-x" onclick="closePay()">✕</div>
+      </div>
+
+      <div class="pay-summary">
+        <div class="pay-emoji" id="pEmoji">📘</div>
+        <div class="pay-info">
+          <div class="t" id="pTitle">Course Title</div>
+          <div class="s" id="pMeta">Dept · Instructor</div>
+        </div>
+        <div class="pay-amt">
+          <div class="big" id="pAmt">₹0</div>
+          <div class="sm">Course Fee</div>
+        </div>
+      </div>
+
+      <div class="pay-body">
+        <div class="plabel">Select Payment Method</div>
+        <div class="pay-tabs">
+          <button class="ptab active" onclick="selectM('card',this)"><span class="pi">💳</span><span
+              class="pl">Card</span></button>
+          <button class="ptab" onclick="selectM('upi',this)"><span class="pi">📱</span><span
+              class="pl">UPI</span></button>
+          <button class="ptab" onclick="selectM('net',this)"><span class="pi">🏦</span><span class="pl">Net
+              Banking</span></button>
+          <button class="ptab" onclick="selectM('wallet',this)"><span class="pi">👜</span><span
+              class="pl">Wallet</span></button>
+        </div>
+
+        <!-- CARD -->
+        <div class="ppanel on" id="pp-card">
+          <div class="plabel" style="margin-top:16px">Card Details</div>
+          <div class="pgroup"><label>Cardholder Name</label><input type="text" id="cName" placeholder="Name on card" />
+          </div>
+          <div class="pgroup">
+            <label>Card Number</label>
+            <input type="text" id="cNum" placeholder="1234  5678  9012  3456" maxlength="19" oninput="fmtCard(this)" />
+            <div class="card-brands"><span class="cb">VISA</span><span class="cb">MasterCard</span><span
+                class="cb">AMEX</span><span class="cb">RuPay</span></div>
+          </div>
+          <div class="prow">
+            <div class="pgroup"><label>Expiry (MM/YY)</label><input type="text" id="cExp" placeholder="MM / YY"
+                maxlength="7" oninput="fmtExp(this)" /></div>
+            <div class="pgroup"><label>CVV</label><input type="password" id="cCvv" placeholder="•••" maxlength="4" />
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI -->
+        <div class="ppanel" id="pp-upi">
+          <div class="plabel" style="margin-top:16px">Select UPI App</div>
+          <div class="upi-apps">
+            <button class="uapp sel" onclick="selUpi(this)"><span class="ui">💚</span><span
+                class="un">PhonePe</span></button>
+            <button class="uapp" onclick="selUpi(this)"><span class="ui">🔵</span><span class="un">GPay</span></button>
+            <button class="uapp" onclick="selUpi(this)"><span class="ui">🔵</span><span class="un">Paytm</span></button>
+            <button class="uapp" onclick="selUpi(this)"><span class="ui">🟠</span><span class="un">BHIM</span></button>
+          </div>
+          <div class="pgroup"><label>UPI ID</label><input type="text" id="upiId" placeholder="yourname@upi" /></div>
+        </div>
+
+        <!-- NET BANKING -->
+        <div class="ppanel" id="pp-net">
+          <div class="plabel" style="margin-top:16px">Net Banking</div>
+          <div class="pgroup">
+            <label>Select Bank</label>
+            <select id="bankSel">
+              <option value="">— Choose your bank —</option>
+              <option>State Bank of India</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Canara Bank</option>
+              <option>Bank of Baroda</option>
+              <option>Punjab National Bank</option>
+              <option>Kotak Mahindra Bank</option>
+              <option>Union Bank of India</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="pgroup"><label>Customer ID</label><input type="text" id="nbUser"
+              placeholder="Net Banking user ID" /></div>
+          <div class="pgroup"><label>Password</label><input type="password" id="nbPass"
+              placeholder="Net Banking password" /></div>
+        </div>
+
+        <!-- WALLET -->
+        <div class="ppanel" id="pp-wallet">
+          <div class="plabel" style="margin-top:16px">Select Wallet</div>
+          <div class="wallets">
+            <button class="wopt sel" onclick="selWallet(this)"><span class="wi">🔵</span>
+              <div>
+                <div class="wn">Paytm Wallet</div>
+                <div class="wb">Bal: ₹2,400</div>
+              </div>
+            </button>
+            <button class="wopt" onclick="selWallet(this)"><span class="wi">🟣</span>
+              <div>
+                <div class="wn">Mobikwik</div>
+                <div class="wb">Bal: ₹850</div>
+              </div>
+            </button>
+            <button class="wopt" onclick="selWallet(this)"><span class="wi">🟠</span>
+              <div>
+                <div class="wn">Amazon Pay</div>
+                <div class="wb">Bal: ₹1,200</div>
+              </div>
+            </button>
+            <button class="wopt" onclick="selWallet(this)"><span class="wi">💚</span>
+              <div>
+                <div class="wn">Freecharge</div>
+                <div class="wb">Bal: ₹320</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- PRICE BREAKDOWN -->
+        <div class="breakdown">
+          <div class="brow"><span class="bl">Course Fee</span><span id="bFee">₹0</span></div>
+          <div class="brow"><span class="bl">Platform Fee (2%)</span><span id="bPf">₹0</span></div>
+          <div class="brow"><span class="bl">GST (18%)</span><span id="bGst">₹0</span></div>
+          <div class="brow tot"><span class="bl">Total Payable</span><span class="bv" id="bTot">₹0</span></div>
+        </div>
+
+        <button class="pay-btn" id="payBtn" onclick="doPayment()">🔒 Pay &amp; Enroll Securely</button>
+        <div class="secure">🔐 256-bit SSL encrypted · Powered by EduReg Pay</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ RECEIPT MODAL ══════════════════ -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal">
+      <div class="receipt-inner">
+        <div class="check-circle">✓</div>
+        <h3>Payment Successful!</h3>
+        <p class="sub">You're enrolled! A confirmation has been sent to your email.</p>
+        <div class="rcard">
+          <div class="rrow"><span class="rl">Course</span><span class="rv" id="rCourse">—</span></div>
+          <div class="rrow"><span class="rl">Transaction ID</span><span class="rv" id="rTxn">—</span></div>
+          <div class="rrow"><span class="rl">Payment Method</span><span class="rv" id="rMethod">—</span></div>
+          <div class="rrow"><span class="rl">Date &amp; Time</span><span class="rv" id="rDate">—</span></div>
+          <div class="rrow hi"><span class="rl">Amount Paid</span><span class="rv" id="rAmt">—</span></div>
+          <div class="rrow"><span class="rl">Status</span><span class="rv" style="color:var(--success)">✓
+              Confirmed</span></div>
+        </div>
+        <div class="rbtns">
+          <button class="btn-dl" onclick="dlReceipt()">⬇ Download Receipt</button>
+          <button class="btn-done" onclick="closeReceipt()">Go to Dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── API connection ──────────────────────────────────────────
+    // Change this URL to match your XAMPP setup if needed
+    const API_BASE = 'http://localhost/iwp_project/backend/api.php';
+    const USE_API = true; // set to TRUE once your PHP+MySQL is running
+
+    async function apiCall(action, params = {}, method = 'GET') {
+      let url = `${API_BASE}?action=${action}`;
+      const opts = { headers: { 'Content-Type': 'application/json' } };
+      if (method === 'POST') { opts.method = 'POST'; opts.body = JSON.stringify(params); }
+      else { Object.keys(params).forEach(k => url += `&${k}=${encodeURIComponent(params[k])}`); }
+      const res = await fetch(url, opts);
+      return res.json();
+    }
+    // ────────────────────────────────────────────────────────────
+
+
+    const COLORS = ['#1e3a5f', '#1a3a2a', '#3a1a2a', '#1a2a3a', '#2a1a3a', '#1a3a3a', '#3a2a1a', '#1a1a3a', '#2a3a1a', '#3a1a1a', '#1a2a1a', '#2a1a2a'];
+    const EMOJIS = ['💻', '🗄️', '⚙️', '🌐', '🌍', '☁️', '🔌', '📡', '📐', '📊', '⚛️', '📈'];
+
+    let COURSES = [];
+    let enrolled = JSON.parse(sessionStorage.getItem('enrolledCourses') || '[]');
+    let payments = JSON.parse(sessionStorage.getItem('payments') || '{}');
+    let activeFilters = { dept: 'All', avail: 'all', price: 'all', credits: 'All' };
+    let pendingId = null, curCourse = null, curMethod = 'card', lastReceipt = null;
+
+    const fmt = n => '₹' + n.toLocaleString('en-IN');
+
+    // Convert API course object to the shape the UI expects
+    function normalize(c, i) {
+      // Parse schedules array into days[] and time string
+      let days = [], time = '';
+      if (c.schedules && c.schedules.length > 0) {
+        days = [...new Set(c.schedules.map(s => s.day))];
+        time = c.schedules[0].time; // e.g. "09:00-10:30"
+      }
+      return {
+        id: c.id,
+        code: c.course_code,
+        title: c.title,
+        instructor: c.instructor_name,
+        dept: c.dept_name,
+        color: COLORS[i % COLORS.length],
+        emoji: EMOJIS[i % EMOJIS.length],
+        credits: parseInt(c.credits),
+        seats: parseInt(c.max_seats),
+        enrolled: parseInt(c.enrolled_count),
+        days: days,
+        time: time,
+        price: parseFloat(c.fee),
+      };
+    }
+
+    // Load courses from API on page load
+    async function loadCourses() {
+      document.getElementById('coursesGrid').innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">Loading courses...</div>';
+      try {
+        const res = await fetch(API_BASE + '?action=get_courses');
+        const data = await res.json();
+        if (data.success) {
+          COURSES = data.courses.map((c, i) => normalize(c, i));
+          // Update hero stats
+          document.querySelector('.hstat:nth-child(1) .num').textContent = COURSES.length;
+          renderCourses();
+        } else {
+          showLoadError('API error: ' + (data.error || 'Unknown'));
+        }
+      } catch (e) {
+        showLoadError('Cannot reach server. Make sure XAMPP is running.');
+      }
+    }
+
+    function showLoadError(msg) {
+      document.getElementById('coursesGrid').innerHTML =
+        `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--danger)">
+          ⚠️ ${msg}
+        </div>`;
+    }
+
+    function seatSt(c) {
+      const p = c.enrolled / c.seats;
+      const remaining = c.seats - c.enrolled;
+
+      if (p >= 1) return 'full';
+
+      // Trigger 'limited' if 80% full OR if 3 or fewer seats are left
+      if (p >= 0.8 || (remaining > 0 && remaining <= 3)) return 'limited';
+
+      return 'available';
+    }
+    function hasClash(nc) {
+      for (const id of enrolled) {
+        const c = COURSES.find(x => x.id === id); if (!c || !c.days.length) continue;
+        if (!c.days.some(d => nc.days.includes(d))) continue;
+        const [nS, nE] = nc.time.split('-').map(t => parseInt(t.replace(':', '')));
+        const [cS, cE] = c.time.split('-').map(t => parseInt(t.replace(':', '')));
+        if (nS < cE && nE > cS) return c;
+      }
+      return null;
+    }
+
+    function bd(price) {
+      const pf = Math.round(price * 0.02);
+      const gst = Math.round((price + pf) * 0.18);
+      return { fee: price, pf, gst, total: price + pf + gst };
+    }
+    function txn() { return 'EDU' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+
+    function enrollCourse(id) {
+      const c = COURSES.find(x => x.id === id); if (!c) return;
+      if (enrolled.includes(id)) { unenroll(id); return; }
+      if (seatSt(c) === 'full') return;
+      const clash = hasClash(c);
+      if (clash) {
+        pendingId = id;
+        document.getElementById('clashDetails').innerHTML =
+          `<strong>⚠️ Time Conflict</strong>
+       "${c.title}" (${c.days.join(', ')} · ${c.time})<br/>conflicts with<br/>
+       "${clash.title}" (${clash.days.join(', ')} · ${clash.time})`;
+        document.getElementById('clashModal').classList.add('show');
+        return;
+      }
+      openPay(id);
+    }
+
+    function closeClash() { document.getElementById('clashModal').classList.remove('show'); pendingId = null; }
+    function afterClash() { closeClash(); if (pendingId) openPay(pendingId); }
+
+    function openPay(id) {
+      curCourse = COURSES.find(c => c.id === id); if (!curCourse) return;
+      const b = bd(curCourse.price);
+      document.getElementById('pEmoji').textContent = curCourse.emoji;
+      document.getElementById('pEmoji').style.background = curCourse.color + '33';
+      document.getElementById('pTitle').textContent = curCourse.title;
+      document.getElementById('pMeta').textContent = curCourse.dept + ' · ' + curCourse.instructor;
+      document.getElementById('pAmt').textContent = fmt(curCourse.price);
+      document.getElementById('bFee').textContent = fmt(b.fee);
+      document.getElementById('bPf').textContent = fmt(b.pf);
+      document.getElementById('bGst').textContent = fmt(b.gst);
+      document.getElementById('bTot').textContent = fmt(b.total);
+      const btn = document.getElementById('payBtn');
+      btn.textContent = '🔒 Pay ' + fmt(b.total) + ' & Enroll';
+      btn.disabled = false;
+      selectM('card', document.querySelector('.ptab'));
+      document.getElementById('payModal').classList.add('show');
+    }
+
+    function closePay() { document.getElementById('payModal').classList.remove('show'); curCourse = null; }
+
+    function selectM(m, btn) {
+      curMethod = m;
+      document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['card', 'upi', 'net', 'wallet'].forEach(x => document.getElementById('pp-' + x).classList.toggle('on', x === m));
+    }
+    function selUpi(b) { document.querySelectorAll('.uapp').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); }
+    function selWallet(b) { document.querySelectorAll('.wopt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); }
+    function fmtCard(i) { let v = i.value.replace(/\D/g, '').slice(0, 16); i.value = v.match(/.{1,4}/g)?.join('  ') || v; }
+    function fmtExp(i) { let v = i.value.replace(/\D/g, ''); if (v.length >= 2) v = v.slice(0, 2) + ' / ' + v.slice(2, 4); i.value = v; }
+
+    async function doPayment() {
+      if (!curCourse) return;
+      const btn = document.getElementById('payBtn');
+      btn.disabled = true; btn.textContent = '⏳ Processing…';
+
+      const b = bd(curCourse.price);
+      const mLabel = { card: 'Credit/Debit Card', upi: 'UPI', net: 'Net Banking', wallet: 'Digital Wallet' }[curMethod] || curMethod;
+      const txnId = txn();
+
+      if (USE_API) {
+        // ── Real API call ──
+        try {
+          const student = JSON.parse(sessionStorage.getItem('studentUser') || '{}');
+          const data = await apiCall('pay_and_enroll', {
+            student_id: student.id || 1,
+            course_id: curCourse.id,
+            txn_id: txnId,
+            method: curMethod,
+            gateway_ref: 'DEMO_' + Date.now(),
+          }, 'POST');
+          if (data.success) {
+            const receipt = { courseId: curCourse.id, txnId: txnId, method: mLabel, amount: data.receipt.total, date: new Date().toLocaleString('en-IN'), course: curCourse.title };
+            lastReceipt = receipt;
+            payments[curCourse.id] = receipt;
+            enrolled.push(curCourse.id);
+            curCourse.enrolled++;
+            sessionStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+            sessionStorage.setItem('payments', JSON.stringify(payments));
+            closePay(); showReceipt(receipt); renderCourses();
+          } else {
+            btn.disabled = false; btn.textContent = '🔒 Pay ' + fmt(b.total) + ' & Enroll';
+            alert('Payment failed: ' + (data.error || 'Unknown error'));
+          }
+        } catch (err) {
+          btn.disabled = false; btn.textContent = '🔒 Pay ' + fmt(b.total) + ' & Enroll';
+          alert('Connection error. Check that your PHP server is running.');
+        }
+      } else {
+        // ── Demo mode (no server needed) ──
+        setTimeout(() => {
+          const receipt = { courseId: curCourse.id, txnId: txnId, method: mLabel, amount: b.total, date: new Date().toLocaleString('en-IN'), course: curCourse.title };
+          lastReceipt = receipt;
+          payments[curCourse.id] = receipt;
+          enrolled.push(curCourse.id);
+          curCourse.enrolled++;
+          sessionStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+          sessionStorage.setItem('payments', JSON.stringify(payments));
+          closePay(); showReceipt(receipt); renderCourses();
+        }, 1800);
+      }
+    }
+
+    function showReceipt(r) {
+      document.getElementById('rCourse').textContent = r.course;
+      document.getElementById('rTxn').textContent = r.txnId;
+      document.getElementById('rMethod').textContent = r.method;
+      document.getElementById('rDate').textContent = r.date;
+      document.getElementById('rAmt').textContent = fmt(r.amount);
+      document.getElementById('receiptModal').classList.add('show');
+    }
+    function closeReceipt() { document.getElementById('receiptModal').classList.remove('show'); document.getElementById('enrollCount').textContent = enrolled.length; }
+
+    function dlReceipt() {
+      if (!lastReceipt) return;
+      const r = lastReceipt;
+      const t = `EduReg Payment Receipt\n${'='.repeat(42)}\nCourse      : ${r.course}\nTransaction : ${r.txnId}\nMethod      : ${r.method}\nDate & Time : ${r.date}\nAmount Paid : ${fmt(r.amount)}\nStatus      : CONFIRMED\n${'='.repeat(42)}\nThank you for registering with EduReg!\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));
+      a.download = 'EduReg_Receipt_' + r.txnId + '.txt'; a.click();
+    }
+
+    function unenroll(id) {
+      enrolled = enrolled.filter(e => e !== id);
+      const c = COURSES.find(x => x.id === id);
+      if (c && c.enrolled > 0) c.enrolled--;
+      delete payments[id];
+      sessionStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+      sessionStorage.setItem('payments', JSON.stringify(payments));
+      document.getElementById('enrollCount').textContent = enrolled.length;
+      renderCourses();
+    }
+
+    function setFilter(k, v) { activeFilters[k] = v; renderCourses(); }
+    function sortCourses(by) {
+      if (by === 'name') COURSES.sort((a, b) => a.title.localeCompare(b.title));
+      else if (by === 'price-asc') COURSES.sort((a, b) => a.price - b.price);
+      else if (by === 'price-desc') COURSES.sort((a, b) => b.price - a.price);
+      else if (by === 'seats') COURSES.sort((a, b) => (b.seats - b.enrolled) - (a.seats - a.enrolled));
+      else if (by === 'credits') COURSES.sort((a, b) => b.credits - a.credits);
+      renderCourses();
+    }
+
+    const deptColors = {
+      'Computer Science': '#4f8ef7', 'Information Technology': '#a78bfa',
+      'Electronics Engineering': '#fb923c', 'Mathematics': '#34d399',
+      'Physics': '#38e0c9', 'Business Administration': '#fbbf24',
+      'Mechanical Engineering': '#f472b6', 'Civil Engineering': '#60a5fa',
+      'Electronics': '#fb923c', 'Business': '#fbbf24'
+    };
+
+    function renderCourses() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const fil = COURSES.filter(c => {
+        if (activeFilters.dept !== 'All' && c.dept !== activeFilters.dept) return false;
+        const st = seatSt(c);
+        if (activeFilters.avail === 'available' && st !== 'available') return false;
+        if (activeFilters.avail === 'limited' && st !== 'limited') return false;
+        if (activeFilters.avail === 'full' && st !== 'full') return false;
+        if (activeFilters.price === 'under5k' && c.price >= 5000) return false;
+        if (activeFilters.price === '5kto10k' && (c.price < 5000 || c.price > 10000)) return false;
+        if (activeFilters.price === 'above10k' && c.price <= 10000) return false;
+        if (activeFilters.credits !== 'All' && c.credits !== parseInt(activeFilters.credits)) return false;
+        if (q && !(c.title + c.instructor + c.code).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('courseCount').textContent = `Showing ${fil.length} course${fil.length !== 1 ? 's' : ''}`;
+      document.getElementById('enrollCount').textContent = enrolled.length;
+
+      if (fil.length === 0) {
+        document.getElementById('coursesGrid').innerHTML =
+          '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">No courses match your filters.</div>';
+        return;
+      }
+
+      document.getElementById('coursesGrid').innerHTML = fil.map(c => {
+        const st = seatSt(c);
+        const pct = Math.min(100, Math.round(c.enrolled / c.seats * 100));
+        const isE = enrolled.includes(c.id);
+        const fillC = st === 'full' ? 'fill-red' : st === 'limited' ? 'fill-yellow' : 'fill-green';
+        const dotC = st === 'full' ? 'dot-red' : st === 'limited' ? 'dot-yellow' : 'dot-green';
+        const sLbl = st === 'full' ? 'Full' : st === 'limited' ? `${c.seats - c.enrolled} left` : `${c.seats - c.enrolled} seats`;
+        const dc = deptColors[c.dept] || '#4f8ef7';
+        let bCls = '', bTxt = '';
+        if (isE) { bCls = 'enrolled'; bTxt = '✓ Enrolled'; }
+        else if (st === 'full') { bCls = 'full'; bTxt = 'Full'; }
+        else { bCls = ''; bTxt = `Register · ${fmt(c.price)}`; }
+
+        const scheduleTag = c.days.length > 0
+          ? `<span class="meta-tag">${c.days.join(', ')}</span>`
+          : '';
+        const timeTag = c.time
+          ? `<span class="meta-tag time">⏰ ${c.time}</span>`
+          : '';
+
+        return `<div class="course-card">
+          <div class="course-banner" style="background:linear-gradient(135deg,${c.color},rgba(0,0,0,0.6))">
+            <span>${c.emoji}</span>
+            <span class="price-badge">${fmt(c.price)}</span>
+          </div>
+          <div class="course-body">
+            <div class="course-dept" style="color:${dc}">${c.dept} · ${c.code}</div>
+            <div class="course-title">${c.title}</div>
+            <div class="course-instructor">👤 ${c.instructor}</div>
+            <div class="course-meta">
+              ${timeTag}
+              ${scheduleTag}
+              <span class="meta-tag credits">${c.credits} cr</span>
+              <span class="meta-tag price">₹${(c.price / 1000).toFixed(1)}k</span>
+            </div>
+            <div class="course-footer">
+              <div class="seat-indicator">
+                <span class="seat-dot ${dotC}"></span>
+                <div>
+                  <div class="seat-bar"><div class="seat-fill ${fillC}" style="width:${pct}%"></div></div>
+                  <span style="color:var(--muted);font-size:0.72rem">${sLbl} · ${pct}% full</span>
+                </div>
+              </div>
+              <button class="enroll-btn ${bCls}" onclick="enrollCourse(${c.id})" ${st === 'full' && !isE ? 'disabled' : ''}>${bTxt}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Start — load courses from database
+    loadCourses();
+  </script>
+</body>
+
+</html>
